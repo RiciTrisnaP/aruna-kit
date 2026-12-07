@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Lora, Plus_Jakarta_Sans } from "next/font/google";
+import { Wordmark } from "@/components/Brand";
 import { currentUser } from "@/lib/session";
 import { logout } from "./actions/auth";
 import "./globals.css";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "opsz"] });
+const lora = Lora({ subsets: ["latin"], variable: "--font-lora", weight: ["500", "600", "700"], style: ["normal", "italic"] });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: { default: "Aruna: tes HPV di rumah", template: "%s · Aruna" },
+  title: { default: "Aruna HPV Home: tes DNA HPV di rumah", template: "%s · Aruna HPV Home" },
   description: "Tes HPV molekuler sekali pakai yang dipakai sendiri di rumah, dengan hasil yang bisa diverifikasi dokter.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
   return (
-    <html lang="id" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="id" className={`${lora.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
-        <header className="border-b border-line bg-paper/90 backdrop-blur sticky top-0 z-20">
+        <header className="sticky top-0 z-20 border-b border-white/70 bg-white/55 backdrop-blur-md">
           <nav className="mx-auto max-w-6xl px-4 h-16 flex items-center gap-6">
-            <Link href="/" className="font-display text-2xl font-semibold text-rose">aruna</Link>
-            <div className="hidden md:flex gap-5 text-sm font-medium text-ink/80">
+            <Link href="/" aria-label="Aruna HPV Home, beranda"><Wordmark small /></Link>
+            <div className="hidden md:flex gap-6 text-sm font-semibold text-ink/80">
               <Link href="/cara-kerja" className="hover:text-rose">Cara kerja</Link>
               <Link href="/beli" className="hover:text-rose">Dapatkan Aruna</Link>
               <Link href="/verifikasi" className="hover:text-rose">Cek sertifikat</Link>
@@ -35,13 +36,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </>
               ) : (
                 <>
-                  <Link href="/masuk" className="px-3 py-2 font-medium hover:text-rose">Masuk</Link>
+                  <Link href="/masuk" className="px-3 py-2 font-semibold text-ink hover:text-rose">Masuk</Link>
                   <Link href="/daftar" className="btn !py-2">Daftar</Link>
                 </>
               )}
             </div>
           </nav>
-          <div className="md:hidden flex gap-4 px-4 pb-3 text-sm font-medium overflow-x-auto">
+          <div className="md:hidden flex gap-5 px-4 pb-3 text-sm font-semibold text-ink/80 overflow-x-auto whitespace-nowrap">
             <Link href="/cara-kerja">Cara kerja</Link>
             <Link href="/beli">Dapatkan Aruna</Link>
             <Link href="/verifikasi">Cek sertifikat</Link>
@@ -49,10 +50,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-line mt-20">
+        <footer className="mt-24 border-t border-white/70 bg-white/45 backdrop-blur">
           <div className="mx-auto max-w-6xl px-4 py-10 grid gap-6 md:grid-cols-3 text-sm text-mist">
             <div>
-              <div className="font-display text-xl text-rose">aruna</div>
+              <Wordmark small />
               <p className="mt-2">Tes HPV molekuler di rumah. Prototipe dalam pengembangan; belum memiliki izin edar Kemenkes.</p>
             </div>
             <div className="flex flex-col gap-1">
