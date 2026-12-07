@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Aruna brand: blush paper, deep plum ink, one rose accent (same family as the 3D "Inside Aruna" page). */
+@theme {
+  --color-paper: #fbf0f3;
+  --color-card: #fffafc;
+  --color-ink: #3b2440;
+  --color-mist: #85677f;
+  --color-rose: #c2477a;
+  --color-rose-soft: #f2a7c3;
+  --color-plum: #2a1b2e;
+  --color-line: rgb(59 36 64 / 0.13);
+  --color-good: #2f7d5b;
+  --color-bad: #b23a48;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { background: var(--color-paper); }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+h1, h2, h3 { font-family: var(--font-display); font-variation-settings: "SOFT" 100; letter-spacing: -0.01em; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 999px; padding: 0.7rem 1.3rem; font-weight: 600; font-size: 0.95rem;
+  background: var(--color-rose); color: #fffafc; transition: filter .15s;
 }
+.btn:hover { filter: brightness(1.07); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--color-ink); border: 1px solid var(--color-line); }
+.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 20px; }
+.field {
+  width: 100%; border-radius: 12px; border: 1px solid var(--color-line); background: #fff;
+  padding: 0.65rem 0.85rem; font-size: 0.95rem; color: var(--color-ink);
+}
+.field:focus { outline: 2px solid var(--color-rose); outline-offset: 1px; }
+.label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-rose); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-rose); outline-offset: 2px; }

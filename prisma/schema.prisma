@@ -1,0 +1,76 @@
+// Aruna web, phase 1. SQLite for local development; switch `provider` to "postgresql" and
+// DATABASE_URL to a Postgres URL for production (the models are portable).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("USER")   // USER | DOCTOR | ADMIN (no enums on SQLite)
+  createdAt    DateTime  @default(now())
+  kits         Kit[]
+}
+
+// One physical device + its kit card. Created at the factory: the secure element's public key and
+// the hash of the kit-card secret are stored; the secret itself only exists on the printed card.
+model Kit {
+  id            String       @id @default(cuid())
+  serial        String       @unique
+  variant       String       // "ble" | "nfc"
+  secretHash    String       // SHA-256 of the kit-card secret (hex)
+  publicKeyPem  String       // device key from the secure element (ECDSA P-256)
+  lot           String
+  manufacturedAt DateTime    @default(now())
+  ownerId       String?
+  owner         User?        @relation(fields: [ownerId], references: [id])
+  registeredAt  DateTime?
+  results       TestResult[]
+}
+
+// A signed result record uploaded from the device (through the phone app).
+model TestResult {
+  id           String       @id @default(cuid())
+  kitId        String
+  kit          Kit          @relation(fields: [kitId], references: [id])
+  runCounter   Int
+  firmware     String
+  hpv1618      Boolean
+  otherHr      Boolean
+  valid        Boolean      // sample control passed and the run completed
+  rawJson      String       // the record exactly as signed
+  signatureB64 String       // device signature over rawJson
+  testedAt     DateTime     // device has no clock: the upload time
+  createdAt    DateTime     @default(now())
+  certificate  Certificate?
+
+  @@unique([kitId, runCounter])
+}
+
+// The certificate issued for a result. The PDF's SHA-256 is kept so that any copy can be checked.
+model Certificate {
+  id         String     @id @default(cuid())
+  code       String     @unique  // short public code printed on the certificate, e.g. ARN-7K2Q-9MXD
+  resultId   String     @unique
+  result     TestResult @relation(fields: [resultId], references: [id])
+  pdfSha256  String
+  pdf        Bytes      // the issued file, byte for byte (a regenerated PDF would hash differently)
+  issuedAt   DateTime   @default(now())
+  revoked    Boolean    @default(false)
+}
+
+model WaitlistEntry {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  city      String?
+  createdAt DateTime @default(now())
+}
