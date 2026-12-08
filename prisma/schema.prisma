@@ -74,3 +74,23 @@ model WaitlistEntry {
   city      String?
   createdAt DateTime @default(now())
 }
+
+// A kit order from the shop page. Payment is not processed yet (pitch prototype): the order is
+// recorded with the chosen method and stays "MENUNGGU_PEMBAYARAN".
+model Order {
+  id        String   @id @default(cuid())
+  number    String   @unique   // e.g. ARN-260912-4821
+  name      String
+  phone     String
+  email     String
+  address   String
+  city      String
+  postcode  String
+  quantity  Int
+  unitPrice Int                // rupiah
+  shipping  Int                // rupiah
+  total     Int                // rupiah
+  payment   String             // QRIS | VA | EWALLET
+  status    String   @default("MENUNGGU_PEMBAYARAN")
+  createdAt DateTime @default(now())
+}

@@ -1,7 +1,8 @@
 export const metadata = { title: "Tentang" };
 
 const faq = [
-  { q: "Apakah Aruna sudah bisa dibeli?", a: "Belum. Aruna masih dalam pengembangan dan harus mendapat izin edar dari Kemenkes sebelum dijual. Anda bisa mendaftar di antrean untuk dikabari." },
+  { q: "Bagaimana cara membeli Aruna?", a: "Pesan di halaman Beli, bayar lewat QRIS, virtual account atau e-wallet. Kit dikirim gratis dalam paket polos, 1–2 hari kerja setelah pembayaran." },
+  { q: "Bagaimana menyimpan kit?", a: "Simpan di suhu ruang dan hindari sinar matahari langsung. Pakai kit sebelum tanggal kedaluwarsanya." },
   { q: "Siapa yang sebaiknya memakai Aruna?", a: "Perempuan yang ingin skrining HPV, sesuai anjuran program nasional untuk usia 30 sampai 69 tahun. Tes ini tidak menggantikan pemeriksaan oleh tenaga kesehatan bila ada keluhan." },
   { q: "Apa arti hasil positif?", a: "Hasil positif berarti ditemukan DNA HPV risiko tinggi, bukan berarti kanker. Hasil positif perlu dikonfirmasi dan ditindaklanjuti di fasilitas kesehatan." },
   { q: "Bagaimana dokter tahu sertifikat saya asli?", a: "Setiap sertifikat punya kode dan kode QR. Siapa pun bisa memeriksanya di halaman Cek sertifikat: halaman itu menunjukkan apakah sertifikat asli dan berkasnya tidak diubah." },

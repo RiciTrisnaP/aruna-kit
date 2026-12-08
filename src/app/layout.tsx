@@ -23,8 +23,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <nav className="mx-auto max-w-6xl px-4 h-16 flex items-center gap-6">
             <Link href="/" aria-label="Aruna HPV Home, beranda"><Wordmark small /></Link>
             <div className="hidden md:flex gap-6 text-sm font-semibold text-ink/80">
-              <Link href="/cara-kerja" className="hover:text-rose">Cara kerja</Link>
-              <Link href="/beli" className="hover:text-rose">Dapatkan Aruna</Link>
+              <Link href="/cara-kerja" className="hover:text-rose">Cara pakai</Link>
+              <Link href="/beli" className="hover:text-rose">Beli</Link>
+              <Link href="/#unduh" className="hover:text-rose">Aplikasi</Link>
               <Link href="/verifikasi" className="hover:text-rose">Cek sertifikat</Link>
               <Link href="/tentang" className="hover:text-rose">Tentang</Link>
             </div>
@@ -37,14 +38,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ) : (
                 <>
                   <Link href="/masuk" className="px-3 py-2 font-semibold text-ink hover:text-rose">Masuk</Link>
-                  <Link href="/daftar" className="btn !py-2">Daftar</Link>
+                  <Link href="/beli" className="btn btn-pink !py-2">Beli</Link>
                 </>
               )}
             </div>
           </nav>
           <div className="md:hidden flex gap-5 px-4 pb-3 text-sm font-semibold text-ink/80 overflow-x-auto whitespace-nowrap">
-            <Link href="/cara-kerja">Cara kerja</Link>
-            <Link href="/beli">Dapatkan Aruna</Link>
+            <Link href="/cara-kerja">Cara pakai</Link>
+            <Link href="/beli">Beli</Link>
+            <Link href="/#unduh">Aplikasi</Link>
             <Link href="/verifikasi">Cek sertifikat</Link>
             <Link href="/tentang">Tentang</Link>
           </div>
@@ -57,7 +59,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <p className="mt-2">Tes HPV molekuler di rumah. Prototipe dalam pengembangan; belum memiliki izin edar Kemenkes.</p>
             </div>
             <div className="flex flex-col gap-1">
-              <Link href="/cara-kerja">Cara kerja</Link>
+              <Link href="/cara-kerja">Cara pakai</Link>
+              <Link href="/beli">Beli kit</Link>
               <Link href="/verifikasi">Cek keaslian sertifikat</Link>
               <Link href="/tentang#faq">Pertanyaan umum</Link>
             </div>
