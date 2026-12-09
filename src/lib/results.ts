@@ -33,8 +33,10 @@ export async function ingestSignedResult(record: string, signatureB64: string) {
   if (!deviceSignatureValid(kit.publicKeyPem, record, signatureB64))
     throw new ResultError(422, "Tanda tangan alat tidak valid: data tidak berasal dari alat ini atau sudah diubah");
   if (!kit.owner) throw new ResultError(409, "Kit belum didaftarkan ke akun mana pun");
-  const dup = await db.testResult.findUnique({ where: { kitId_runCounter: { kitId: kit.id, runCounter: parsed.run } } });
-  if (dup) throw new ResultError(409, "Hasil tes ini sudah pernah diunggah");
+  // a kit is single use: its device reports one test, so a kit with a result takes no other
+  const used = await db.testResult.findFirst({ where: { kitId: kit.id }, select: { runCounter: true } });
+  if (used?.runCounter === parsed.run) throw new ResultError(409, "Hasil tes ini sudah pernah diunggah");
+  if (used) throw new ResultError(409, "Kit ini sudah dipakai: satu kit hanya untuk satu kali tes");
 
   const testedAt = new Date();
   const result = { valid: parsed.ch.ctrl, hpv1618: parsed.ch.hpv1618, otherHr: parsed.ch.poolA || parsed.ch.poolB };

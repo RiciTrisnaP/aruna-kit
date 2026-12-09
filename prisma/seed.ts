@@ -39,7 +39,7 @@ async function main() {
   const kits = [
     { serial: "ARN-B-000101", variant: "ble", owned: true },   // already registered to the demo account
     { serial: "ARN-B-000102", variant: "ble", owned: false },  // to register by QR in the browser
-    { serial: "ARN-N-000201", variant: "nfc", owned: false },
+    { serial: "ARN-N-000201", variant: "nfc", owned: true },   // also registered: one kit gives one result
   ];
   const devices: Record<string, unknown>[] = [];
   const cards = join(__dirname, "..", "scripts", "kit-cards");
