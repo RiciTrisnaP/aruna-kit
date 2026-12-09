@@ -1,15 +1,13 @@
-// Aruna web, phase 1. Postgres (Neon) in production and for local development: DATABASE_URL is the
-// pooled connection the app uses, DATABASE_URL_UNPOOLED the direct one migrations need (the Vercel Neon
-// integration sets both).
+// Aruna web, phase 1. Postgres in production and for local development: Prisma Postgres on Vercel,
+// whose DATABASE_URL is a direct connection that both the app and the migrations use.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_URL_UNPOOLED")
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model User {
