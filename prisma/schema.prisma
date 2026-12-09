@@ -1,13 +1,15 @@
-// Aruna web, phase 1. SQLite for local development; switch `provider` to "postgresql" and
-// DATABASE_URL to a Postgres URL for production (the models are portable).
+// Aruna web, phase 1. Postgres (Neon) in production and for local development: DATABASE_URL is the
+// pooled connection the app uses, DATABASE_URL_UNPOOLED the direct one migrations need (the Vercel Neon
+// integration sets both).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 model User {

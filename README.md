@@ -1,23 +1,34 @@
 # Aruna web
 
-Website Aruna, fase 1: branding, antrean (waitlist), akun pengguna, pendaftaran kit lewat QR,
-riwayat tes, unduh sertifikat, dan cek keaslian sertifikat untuk publik.
+Website Aruna, fase 1: branding, toko (beli kit), petunjuk pakai lengkap, akun pengguna,
+pendaftaran kit lewat QR, riwayat tes, unduh sertifikat, dan cek keaslian sertifikat untuk publik.
 
-Next.js 15 (App Router) · Prisma (SQLite untuk lokal, Postgres untuk produksi) · sesi login JWT di
+Next.js 15 (App Router) · Prisma + Postgres (Neon) · sesi login JWT di
 cookie httpOnly · sertifikat PDF dengan pdf-lib.
 
 ## Menjalankan di komputer sendiri
 
 ```bash
 npm install
-cp .env.example .env        # isi SESSION_SECRET (32+ karakter acak) dan DEMO_PASSWORD
-npx prisma migrate dev      # membuat prisma/dev.db
+cp .env.example .env        # isi DATABASE_URL(_UNPOOLED) dari Neon, SESSION_SECRET, DEMO_PASSWORD
+npx prisma migrate deploy   # membuat tabel di database
 npm run db:seed             # akun demo + 3 kit uji
 npm run dev                 # http://localhost:3000
 ```
 
 Akun demo memakai `DEMO_EMAIL` / `DEMO_PASSWORD` dari `.env`. Kit `ARN-B-000101` sudah terdaftar
 ke akun demo; `ARN-B-000102` dan `ARN-N-000201` bisa didaftarkan lewat QR.
+
+## Deploy ke Vercel
+
+1. Import repo ini di vercel.com (framework Next.js terdeteksi otomatis).
+2. Di proyek Vercel: Storage → Create Database → Neon. Integrasinya mengisi `DATABASE_URL` dan
+   `DATABASE_URL_UNPOOLED` untuk semua environment.
+3. Settings → Environment Variables: `SESSION_SECRET` (`openssl rand -base64 32`) dan
+   `NEXT_PUBLIC_SITE_URL` (alamat situsnya, untuk link di sertifikat dan QR).
+4. Deploy ulang. `npm run build` menjalankan `prisma migrate deploy`, jadi tabel dibuat otomatis.
+5. Opsional, untuk demo: isi data contoh dari komputer sendiri dengan URL database produksi
+   (`DATABASE_URL=... DATABASE_URL_UNPOOLED=... DEMO_EMAIL=... DEMO_PASSWORD=... npm run db:seed`).
 
 ## Alur yang bisa dicoba
 
