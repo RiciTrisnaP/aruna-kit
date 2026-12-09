@@ -1,41 +1,74 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ResultPanel } from "@/components/ResultPanel";
-import { READINGS, STATUS_LIGHTS, STEPS } from "@/lib/product";
+import { StepFigure } from "@/components/StepFigure";
+import { GUIDE, READINGS, STATUS_LIGHTS } from "@/lib/product";
 
 export const metadata = { title: "Cara pakai" };
 
-const tone = { good: "text-good", bad: "text-bad", warn: "text-[#c76a00]", info: "text-mist" } as const;
+const tone = { good: "text-good", bad: "text-bad", warn: "text-[#c76a00] dark:text-[#ffb35c]", info: "text-mist" } as const;
 
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
       <header className="max-w-3xl">
         <p className="eyebrow">Cara pakai</p>
-        <h1 className="mt-3 text-5xl font-bold leading-tight">Enam langkah, sekitar 45 menit, di kamar mandi Anda sendiri</h1>
+        <h1 className="mt-3 text-5xl font-bold leading-tight">Petunjuk lengkap, langkah demi langkah</h1>
         <p className="mt-5 text-lg">
-          Semua yang Anda butuhkan ada di dalam kotak. Siapkan HP dengan aplikasi Aruna, cari tempat yang datar,
-          dan ikuti langkah di bawah. Petunjuk yang sama juga tercetak di dalam kit.
+          Empat bagian, sekitar satu jam termasuk menunggu. Baca sampai habis sebelum mulai. Gambar di sini dibuat
+          dari model 3D kit yang sama dengan yang Anda terima.
         </p>
+        <nav aria-label="Bagian petunjuk" className="mt-8 flex flex-wrap gap-2">
+          {GUIDE.map((g) => (
+            <a key={g.k} href={`#${g.k}`} className="rounded-full border border-line bg-surface/70 px-4 py-2 text-sm font-semibold text-ink hover:border-rose hover:text-rose">
+              <span className="text-rose">{g.k}</span> {g.t} <span className="font-normal text-mist">· {g.time}</span>
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <ol className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {STEPS.map((s, i) => (
-          <li key={s.t}>
-            <div className="relative overflow-hidden rounded-[26px] shadow-[0_24px_48px_-30px_rgb(28_42_110/.45)]">
-              <Image src={`/cara-pakai/${i + 1}.svg`} alt="" width={480} height={360} className="w-full" unoptimized />
-              <span className="absolute left-4 top-4 grid size-10 place-items-center rounded-full bg-ink font-display text-lg font-bold text-white">{i + 1}</span>
+      <div className="mt-16 grid gap-20">
+        {GUIDE.map((g) => (
+          <section key={g.k} id={g.k} className="scroll-mt-24">
+            <div className="flex items-baseline gap-4 border-b-2 border-ink pb-3">
+              <span className="font-display text-4xl font-bold text-rose">{g.k}</span>
+              <h2 className="text-3xl font-bold">{g.t}</h2>
+              <span className="ml-auto text-sm font-semibold text-mist">{g.time}</span>
             </div>
-            <h2 className="mt-5 text-2xl font-bold">{s.t}</h2>
-            <p className="mt-2 leading-relaxed">{s.d}</p>
-          </li>
+            <ol className="mt-10 grid gap-16">
+              {g.steps.map((st, i) => (
+                <li key={st.t} id={`${g.k}${i + 1}`} className="grid scroll-mt-24 items-center gap-8 md:grid-cols-[1.1fr_1fr]">
+                  <StepFigure src={st.img} render={st.render} marks={st.marks} n={`${g.k}${i + 1}`} />
+                  <div>
+                    <h3 className="text-2xl font-bold">{st.t}</h3>
+                    <ol className="mt-4 grid gap-3">
+                      {st.do.map((d, j) => (
+                        <li key={j} className="flex gap-3 leading-relaxed">
+                          <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-ink/10 text-[0.7rem] font-bold text-ink">{j + 1}</span>
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    {st.note && (
+                      <p className={`mt-5 flex gap-3 rounded-2xl p-4 text-sm leading-relaxed ${st.note.tone === "warn"
+                        ? "bg-rose/10 text-ink" : "bg-blue/10 text-ink"}`}>
+                        <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold text-white ${st.note.tone === "warn" ? "bg-rose" : "bg-blue"}`} aria-hidden>
+                          {st.note.tone === "warn" ? "!" : "i"}
+                        </span>
+                        <span><strong className="sr-only">{st.note.tone === "warn" ? "Penting: " : "Catatan: "}</strong>{st.note.text}</span>
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
         ))}
-      </ol>
+      </div>
 
       <section id="membaca-hasil" className="mt-24 scroll-mt-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <div>
-            <p className="eyebrow">Membaca hasil</p>
+            <p className="eyebrow">D · Membaca lampu hasil</p>
             <h2 className="mt-3 text-4xl font-bold leading-tight">Lima lampu di panel hasil</h2>
             <p className="mt-4">
               Lampu <strong className="text-ink">Done</strong> menyala saat tes selesai. Lampu lain di bawahnya
@@ -49,7 +82,7 @@ export default function Page() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {READINGS.map((r) => (
-              <div key={r.t} className="rounded-[22px] border border-line bg-white p-6">
+              <div key={r.t} className="rounded-[22px] border border-line bg-surface p-6">
                 <ResultPanel lit={r.lit} blink={r.blink} className="w-44" />
                 <h3 className={`mt-5 text-xl font-bold ${tone[r.tone]}`}>{r.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{r.d}</p>
@@ -59,7 +92,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mt-24 grid gap-8 rounded-[28px] bg-white/70 p-8 sm:p-10 md:grid-cols-2">
+      <section className="mt-24 grid gap-8 rounded-[28px] bg-surface/70 p-8 sm:p-10 md:grid-cols-2">
         <div>
           <h2 className="text-3xl font-bold">Setelah selesai</h2>
           <p className="mt-3">

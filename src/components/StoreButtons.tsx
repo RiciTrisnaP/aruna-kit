@@ -4,7 +4,7 @@ const android = process.env.NEXT_PUBLIC_PLAY_STORE_URL || "#unduh";
 /** Download buttons for the Aruna app (store links come from the environment). */
 export function StoreButtons({ dark = false }: { dark?: boolean }) {
   const cls = `inline-flex items-center gap-3 rounded-xl px-4 py-2.5 transition hover:-translate-y-px ${
-    dark ? "bg-white text-ink" : "bg-ink text-white"}`;
+    dark ? "bg-white text-navy" : "bg-navy text-white dark:bg-white dark:text-navy"}`;
   return (
     <div className="flex flex-wrap gap-3">
       <a href={ios} className={cls}>

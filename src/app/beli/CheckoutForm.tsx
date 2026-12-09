@@ -15,7 +15,7 @@ export default function CheckoutForm() {
   const [qty, setQty] = useState(1);
   const total = qty * PRICE + SHIPPING;
   return (
-    <form action={run} className="rounded-[26px] border border-line bg-white p-6 sm:p-8">
+    <form action={run} className="rounded-[26px] border border-line bg-surface p-6 sm:p-8">
       <h2 className="text-2xl font-bold">Pesan kit</h2>
 
       <div className="mt-6 flex items-center justify-between gap-4 border-b border-line pb-6">

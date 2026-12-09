@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import { Wordmark } from "@/components/Brand";
+import { THEME_SCRIPT, ThemeToggle } from "@/components/ThemeToggle";
 import { currentUser } from "@/lib/session";
 import { logout } from "./actions/auth";
 import "./globals.css";
@@ -17,9 +18,10 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
   return (
-    <html lang="id" className={`${lora.variable} ${jakarta.variable}`}>
+    <html lang="id" className={`${lora.variable} ${jakarta.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body className="min-h-screen flex flex-col antialiased">
-        <header className="sticky top-0 z-20 border-b border-white/70 bg-white/55 backdrop-blur-md">
+        <header className="sticky top-0 z-20 border-b border-line bg-surface/60 backdrop-blur-md">
           <nav className="mx-auto max-w-6xl px-4 h-16 flex items-center gap-6">
             <Link href="/" aria-label="Aruna HPV Home, beranda"><Wordmark small /></Link>
             <div className="hidden md:flex gap-6 text-sm font-semibold text-ink/80">
@@ -30,9 +32,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/tentang" className="hover:text-rose">Tentang</Link>
             </div>
             <div className="ml-auto flex items-center gap-2 text-sm">
+              <ThemeToggle />
               {user ? (
                 <>
-                  <Link href="/akun" className="btn btn-ghost !py-2">Akun saya</Link>
+                  <Link href="/akun" className="btn btn-ghost whitespace-nowrap !py-2">Akun saya</Link>
                   <form action={logout}><button className="text-mist hover:text-rose px-2">Keluar</button></form>
                 </>
               ) : (
@@ -52,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main className="flex-1">{children}</main>
-        <footer className="mt-24 border-t border-white/70 bg-white/45 backdrop-blur">
+        <footer className="mt-24 border-t border-line bg-surface/45 backdrop-blur">
           <div className="mx-auto max-w-6xl px-4 py-10 grid gap-6 md:grid-cols-3 text-sm text-mist">
             <div>
               <Wordmark small />

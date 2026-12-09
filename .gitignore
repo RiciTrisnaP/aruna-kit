@@ -46,3 +46,6 @@ prisma/*.db
 prisma/*.db-journal
 scripts/.devices.json
 scripts/kit-cards/
+
+# sample certificates exported from the local database for testing the PDF check
+/contoh-sertifikat/

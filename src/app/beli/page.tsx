@@ -9,8 +9,8 @@ export default function Page() {
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 lg:grid-cols-[1.15fr_1fr]">
       <div>
-        <div className="overflow-hidden rounded-[28px] bg-white">
-          <Image src="/kit-open.webp" alt="Kit Aruna terbuka: alat, vial, swab, kartu kit dan petunjuk pakai" width={1800} height={1200} priority className="w-full" />
+        <div className="step-stage overflow-hidden rounded-[28px] p-4">
+          <Image src="/kit-2d.webp" alt="Kit Aruna terbuka: alat, vial, swab, kartu kit dan petunjuk pakai" width={1200} height={626} priority unoptimized className="w-full" />
         </div>
         <p className="eyebrow mt-10">Kit Aruna HPV Home</p>
         <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">Tes DNA HPV di rumah, {rupiah(PRICE)}</h1>

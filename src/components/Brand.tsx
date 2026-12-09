@@ -33,24 +33,3 @@ export function Wordmark({ small = false }: { small?: boolean }) {
     </span>
   );
 }
-
-/** Soft pink ribbons drifting across a corner, like the deck cover. Purely decorative. */
-export function Ribbons({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 600 400" preserveAspectRatio="none" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
-      <defs>
-        <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f7b6d2" stopOpacity="0" />
-          <stop offset=".35" stopColor="#f39ac2" stopOpacity=".75" />
-          <stop offset="1" stopColor="#e86aa6" stopOpacity=".55" />
-        </linearGradient>
-        <linearGradient id="ribbon2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fbd3e6" stopOpacity=".9" />
-          <stop offset="1" stopColor="#f08cbb" stopOpacity=".2" />
-        </linearGradient>
-      </defs>
-      <path d="M0 120C120 40 220 200 340 150S520 20 600 60V100C520 70 430 200 330 220S110 120 0 190Z" fill="url(#ribbon)" />
-      <path d="M60 330C180 260 260 360 380 300S540 210 600 240V270C540 250 470 340 370 350S170 300 60 360Z" fill="url(#ribbon2)" />
-    </svg>
-  );
-}

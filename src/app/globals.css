@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: follows data-theme on <html>, set before paint from the saved choice or the system setting */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 /*
  * Aruna HPV Home: a soft pastel sky (lavender, pink, blue), navy serif titles, a pink accent and a
  * gold rule, the same identity as the pitch deck and the kit box.
@@ -20,8 +23,27 @@
   --color-bad: #c0394f;
   --color-plum: #1c2a6e;
   --color-paper: #eef0fb;
+  --color-surface: #ffffff;    /* cards, forms, panels */
+  --color-navy: #1c2a6e;       /* fixed navy, same in both themes (app band, phone mock, badges) */
   --font-display: var(--font-lora), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Night: deep navy sky, light titles, a brighter pink so the device and accents still glow. */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --color-sky: #0d1230;
+  --color-card: #171e46;
+  --color-surface: #171e46;
+  --color-ink: #eef0ff;
+  --color-text: #c2c7e6;
+  --color-mist: #8e95c0;
+  --color-rose: #f26ba6;
+  --color-blue: #7fa0f0;
+  --color-line: rgb(214 220 255 / 0.13);
+  --color-good: #4fd39a;
+  --color-bad: #ff7d92;
+  --color-paper: #0d1230;
 }
 
 html { background: var(--color-sky); }
@@ -39,6 +61,15 @@ body {
     var(--color-sky);
   background-attachment: fixed;
 }
+[data-theme=dark] body {
+  background:
+    radial-gradient(55rem 30rem at 70% 0%, rgb(242 107 166 / .16), transparent 70%),
+    radial-gradient(50rem 30rem at 0% 40%, rgb(120 100 220 / .16), transparent 70%),
+    radial-gradient(60rem 40rem at 100% 70%, rgb(80 120 230 / .13), transparent 70%),
+    radial-gradient(45rem 25rem at 30% 95%, rgb(242 107 166 / .09), transparent 70%),
+    var(--color-sky);
+  background-attachment: fixed;
+}
 
 @layer base {
   h1, h2, h3 { font-family: var(--font-display); color: var(--color-ink); letter-spacing: -0.01em; }
@@ -47,20 +78,20 @@ body {
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   border-radius: 999px; padding: 0.75rem 1.4rem; font-weight: 700; font-size: 0.95rem;
-  background: var(--color-ink); color: #fff; box-shadow: 0 8px 20px -10px rgb(28 42 110 / .6);
+  background: var(--color-ink); color: var(--color-sky); box-shadow: 0 8px 20px -10px rgb(28 42 110 / .6);
   transition: transform .15s, filter .15s;
 }
 .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
-.btn-pink { background: var(--color-rose); box-shadow: 0 8px 20px -10px rgb(224 69 138 / .7); }
-.btn-ghost { background: rgb(255 255 255 / .7); color: var(--color-ink); border: 1px solid var(--color-line); box-shadow: none; }
+.btn-pink { background: var(--color-rose); color: #fff; box-shadow: 0 8px 20px -10px rgb(224 69 138 / .7); }
+.btn-ghost { background: color-mix(in srgb, var(--color-surface) 70%, transparent); color: var(--color-ink); border: 1px solid var(--color-line); box-shadow: none; }
 .card {
-  background: rgb(255 255 255 / .78); border: 1px solid rgb(255 255 255 / .9); border-radius: 22px;
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent); border: 1px solid var(--color-line); border-radius: 22px;
   box-shadow: 0 18px 40px -24px rgb(28 42 110 / .35);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .field {
-  width: 100%; border-radius: 12px; border: 1px solid var(--color-line); background: #fff;
+  width: 100%; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-surface);
   padding: 0.65rem 0.85rem; font-size: 0.95rem; color: var(--color-ink);
 }
 .field:focus { outline: 2px solid var(--color-blue); outline-offset: 1px; }
@@ -68,3 +99,13 @@ body {
 .eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--color-rose); }
 .gold-rule { display: block; width: 7rem; height: 6px; border-radius: 3px; background: var(--color-gold); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+
+/* The step renders are transparent with their floor shadows: a soft table-top behind them. */
+.step-stage {
+  background: radial-gradient(120% 90% at 50% 100%, #ffffff, #f4eff9 55%, #ece9f8);
+  box-shadow: 0 20px 40px -30px rgb(28 42 110 / .5);
+}
+[data-theme=dark] .step-stage {
+  background: radial-gradient(120% 90% at 50% 100%, #2a3266, #1d2452 55%, #171e46);
+  box-shadow: none;
+}

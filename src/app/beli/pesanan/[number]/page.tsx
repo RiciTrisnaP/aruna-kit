@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ number: strin
         Pesanan Anda kami terima dan menunggu pembayaran lewat {METHOD[o.payment]}. Kit dikirim 1–2 hari kerja
         setelah pembayaran diterima, dan kabar pengirimannya ke <strong className="text-ink">{o.email}</strong>.
       </p>
-      <dl className="mt-10 grid gap-3 rounded-[24px] border border-line bg-white p-6 text-sm">
+      <dl className="mt-10 grid gap-3 rounded-[24px] border border-line bg-surface p-6 text-sm">
         <div className="flex justify-between gap-6"><dt className="text-mist">Jumlah</dt><dd className="text-ink">{o.quantity} kit</dd></div>
         <div className="flex justify-between gap-6"><dt className="text-mist">Dikirim ke</dt><dd className="text-right text-ink">{o.address}, {o.city} {o.postcode}</dd></div>
         <div className="flex justify-between gap-6"><dt className="text-mist">Pembayaran</dt><dd className="text-ink">{METHOD[o.payment]}</dd></div>
