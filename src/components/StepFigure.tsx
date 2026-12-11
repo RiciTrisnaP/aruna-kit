@@ -30,7 +30,7 @@ export function StepFigure({ src, render, marks = [], n, priority = false }: {
         }
         const a = at(m.from), b = at(m.to);
         if (!a || !b) return null;
-        // a measuring bar alongside the swab: offset a little off the shaft, with end ticks
+        // a measuring bar between two anchors: offset a little to one side, with end ticks
         const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
         const ox = (-dy / len) * 6, oy = (dx / len) * 6 * (4 / 3);
         return (

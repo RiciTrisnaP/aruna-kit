@@ -53,7 +53,7 @@ export default function Home() {
             <p className="mt-3 text-3xl text-ink/70 sm:text-4xl">Tes DNA HPV di rumah</p>
             <span className="gold-rule mt-7" />
             <p className="mt-7 max-w-lg text-lg">
-              Ambil swab sendiri, tekan vial sampai klik, dan baca hasilnya di alat dalam sekitar 45 menit.
+              Kumpulkan urine pertama dengan penampung, tekan vial sampai klik, dan baca hasilnya di alat dalam sekitar 45 menit.
               Hasilnya juga masuk ke aplikasi sebagai sertifikat yang bisa dicek keasliannya oleh dokter.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -84,7 +84,7 @@ export default function Home() {
           {STEPS.map((s, i) => (
             <li key={s.t}>
               <div className="step-stage overflow-hidden rounded-[22px]">
-                <Image src={`/cara-pakai/${i + 1}.webp`} alt="" width={960} height={720} unoptimized className="w-full" />
+                <Image src={`/cara-pakai/${s.img}.webp`} alt="" width={960} height={720} unoptimized className="w-full" />
               </div>
               <h3 className="mt-4 text-lg font-bold"><span className="mr-2 text-rose">{i + 1}</span>{s.t}</h3>
             </li>

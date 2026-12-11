@@ -85,7 +85,7 @@ export function KitExplorer() {
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
       <div className={`relative select-none ${hover ? "cursor-pointer" : ""}`}
         onClick={(e) => toggle(partAt(e))} onMouseMove={(e) => setHover(partAt(e))} onMouseLeave={() => setHover(null)}>
-        <Image src="/kit-2d.webp" alt="Isi kit Aruna: alat, vial, swab dalam kantong, kartu kit, petunjuk pakai, baki dan kotak"
+        <Image src="/kit-2d.webp" alt="Isi kit Aruna: alat, vial, penampung urine dalam kantong, kartu kit, petunjuk pakai, baki dan kotak"
           width={W} height={H} unoptimized className="w-full" />
         <canvas ref={overlay} width={W} height={H} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden />
         {KIT_PARTS.map((p, i) => CENTRES[p.k] && (

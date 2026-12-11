@@ -96,8 +96,8 @@ export default function Page() {
         <div>
           <h2 className="text-3xl font-bold">Setelah selesai</h2>
           <p className="mt-3">
-            Geser tutup baterai di belakang alat dan keluarkan dua baterai AA untuk didaur ulang. Alat, vial dan
-            swab dibungkus kantong plastik tertutup, lalu dibuang seperti pembalut bekas.
+            Geser tutup baterai di belakang alat dan keluarkan dua baterai AA untuk didaur ulang. Alat dan vial
+            dibungkus kantong plastik tertutup, lalu dibuang seperti pembalut bekas.
           </p>
         </div>
         <div>

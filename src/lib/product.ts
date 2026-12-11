@@ -8,36 +8,36 @@ export const rupiah = (n: number) => "Rp" + n.toLocaleString("id-ID");
 
 export const IN_BOX = [
   "Alat tes Aruna, baterai sudah terpasang",
-  "Vial berisi cairan buffer",
-  "Swab steril dalam kantong",
+  "Vial sampel berisi reagen lisis kering",
+  "Penampung urine (corong) dalam kantong",
   "Kartu kit dengan kode QR",
   "Petunjuk pakai",
 ];
 
-/** The six steps, each with its own picture in /public/cara-pakai. */
+/** The short version of the steps (home page); img is the picture in /public/cara-pakai. */
 export const STEPS = [
   {
-    t: "Daftarkan kit",
+    t: "Daftarkan kit", img: 1,
     d: "Buka aplikasi Aruna dan pindai kode QR di kartu kit. Kit tercatat di akun Anda, dan hanya HP Anda yang bisa mengambil hasilnya. Simpan kartunya sampai hasil keluar.",
   },
   {
-    t: "Pasang vial di alat",
-    d: "Letakkan vial di lubang alat sampai berdiri tegak. Jangan ditekan dulu: alat masih mati dan cairannya masih tersegel.",
+    t: "Pasang penampung di vial", img: 2,
+    d: "Buka tutup pink vial dan letakkan terbalik di meja. Putar penampung urine ke vial sampai rapat.",
   },
   {
-    t: "Ambil sampel sendiri",
-    d: "Cuci tangan. Buka kantong swab dan pegang di gagangnya. Masukkan ujung swab ke vagina sekitar 5 cm, putar 5 kali, lalu tarik keluar.",
+    t: "Buang air kecil ke penampung", img: 3,
+    d: "Arahkan urine ke corong sejak tetes pertama. Vial terisi sendiri lalu tertutup; sisa urine keluar lewat corong samping.",
   },
   {
-    t: "Aduk swab di vial",
-    d: "Buka tutup vial, aduk ujung swab di cairan 10 kali. Patahkan gagang swab di garis patahnya, lalu tutup vial rapat.",
+    t: "Lepas penampung, tutup vial", img: 4,
+    d: "Putar penampung sampai lepas dan buang. Pasang lagi tutup pink vial dan putar sampai rapat.",
   },
   {
-    t: "Tekan vial sampai klik",
-    d: "Tekan vial lurus ke bawah sampai berbunyi klik. Lampu Ready berkedip: tes berjalan. Biarkan alat di tempat datar sekitar 45 menit.",
+    t: "Tekan vial sampai klik", img: 5,
+    d: "Masukkan vial ke lubang alat dan tekan lurus ke bawah sampai berbunyi klik. Lampu Ready berkedip: tes berjalan sekitar 45 menit.",
   },
   {
-    t: "Baca hasilnya",
+    t: "Baca hasilnya", img: 7,
     d: "Saat lampu Done menyala, lihat lampu hasil di alat. Hasil juga terkirim ke aplikasi, lengkap dengan sertifikat yang bisa dicek dokter.",
   },
 ] as const;
@@ -64,11 +64,11 @@ export const STATUS_LIGHTS = [
 /** The parts of the kit, as named in the kit explorer (keys match src/data/kit-parts.json). */
 export const KIT_PARTS = [
   { k: "alat", t: "Alat tes Aruna", d: "Menjalankan tes DNA dan menampilkan hasil di panel lampunya. Baterai sudah terpasang; alat menyala sendiri saat vial ditekan." },
-  { k: "vial", t: "Vial sampel", d: "Berisi cairan buffer, tersegel sampai ditekan ke dalam alat. Tutup pinknya dibuka saat mengaduk swab." },
-  { k: "swab", t: "Swab steril dalam kantong", d: "Untuk mengambil sampel sendiri. Biarkan di kantongnya sampai langkah ambil sampel." },
+  { k: "vial", t: "Vial sampel", d: "Berisi reagen lisis kering. Tutup pinknya dilepas untuk memasang penampung, lalu dipasang lagi sebelum vial ditekan ke alat." },
+  { k: "penampung", t: "Penampung urine", d: "Corong sekali pakai yang dipasang di vial. Vial terisi sendiri dengan urine pertama (±3 mL) lalu tertutup; sisa urine keluar lewat corong samping." },
   { k: "kartu", t: "Kartu kit", d: "Kode QR untuk mendaftarkan kit di aplikasi. Kode ini juga kunci untuk membuka hasil Anda, jadi simpan sampai hasil keluar." },
   { k: "petunjuk", t: "Petunjuk pakai", d: "Ringkasan langkah yang sama dengan halaman Cara pakai." },
-  { k: "baki", t: "Baki bernomor", d: "Setiap isi punya tempatnya, dengan nomor urutan pakai: 1 vial, 2 swab, 3 alat." },
+  { k: "baki", t: "Baki bernomor", d: "Setiap isi punya tempatnya, dengan nomor urutan pakai: 1 penampung, 2 vial, 3 alat." },
   { k: "kotak", t: "Kotak", d: "Kotak kaku dua bagian. Dikirim dalam paket polos tanpa tulisan isi." },
   { k: "tutup", t: "Tutup kotak", d: "Bagian dalamnya bertuliskan \"Terima kasih telah menjaga diri\"." },
 ] as const;
@@ -86,7 +86,8 @@ export type GuideStep = {
   note?: { tone: "warn" | "info"; text: string };
 };
 
-/** The full instructions, in four parts like a printed IFU. Pictures are the 2D renders of the kit model. */
+/** The full instructions, in four parts like a printed IFU. Pictures are the 2D renders of the kit model
+ * (Aruna repo: cad/v1.5_kit/web_renders.py --flat, exported with web_export.py). */
 export const GUIDE: { k: string; t: string; time: string; steps: GuideStep[] }[] = [
   {
     k: "A", t: "Persiapan", time: "5 menit",
@@ -94,11 +95,11 @@ export const GUIDE: { k: string; t: string; time: string; steps: GuideStep[] }[]
       {
         t: "Siapkan tempat dan cek isi kit", img: "/kit-2d.webp",
         do: [
-          "Pilih meja yang datar dan stabil, jauh dari sinar matahari langsung. Alat tidak boleh dipindah selama tes berjalan (±45 menit).",
+          "Pilih meja yang datar dan stabil, dekat kamar mandi, jauh dari sinar matahari langsung. Alat tidak boleh dipindah selama tes berjalan (±45 menit).",
           "Cuci tangan dengan sabun dan keringkan.",
-          "Buka kotak dan pastikan isinya lengkap: alat, vial, swab dalam kantong, kartu kit, dan petunjuk pakai.",
+          "Buka kotak dan pastikan isinya lengkap: alat, vial, penampung urine dalam kantong, kartu kit, dan petunjuk pakai.",
         ],
-        note: { tone: "info", text: "Jangan buka kantong swab sampai langkah B1." },
+        note: { tone: "info", text: "Tes ini memakai urine yang pertama keluar. Usahakan tidak buang air kecil sekitar 1 jam sebelum mengambil sampel." },
       },
       {
         t: "Daftarkan kit di aplikasi", img: "/cara-pakai/1.webp",
@@ -109,39 +110,37 @@ export const GUIDE: { k: string; t: string; time: string; steps: GuideStep[] }[]
         ],
         note: { tone: "info", text: "Simpan kartu kit sampai hasil keluar." },
       },
-      {
-        t: "Pasang vial di alat", img: "/cara-pakai/2.webp", render: "step_2",
-        marks: [{ kind: "chip", at: "port", label: "jangan ditekan", tone: "pink" }],
-        do: [
-          "Ambil vial dari tempat nomor 1 di baki.",
-          "Pegang tutupnya dan masukkan vial ke lubang di alat sampai berdiri tegak.",
-        ],
-        note: { tone: "warn", text: "Jangan tekan vial dulu. Menekan vial menyalakan alat dan membuka segel cairannya; itu baru dilakukan di langkah C3." },
-      },
     ],
   },
   {
-    k: "B", t: "Ambil sampel", time: "2 menit",
+    k: "B", t: "Ambil sampel", time: "3 menit",
     steps: [
       {
-        t: "Buka kantong swab", img: "/cara-pakai/3.webp",
-        do: [
-          "Sobek kantong swab (nomor 2 di baki) dari ujung gagangnya.",
-          "Pegang swab di gagangnya. Jangan sentuh ujung kapasnya dan jangan letakkan swab di meja.",
+        t: "Pasang penampung di vial", img: "/cara-pakai/2.webp", render: "step_2",
+        marks: [
+          { kind: "chip", at: "head", label: "putar sampai rapat", tone: "navy", pos: "left" },
+          { kind: "chip", at: "cap", label: "tutup terbalik", tone: "pink", pos: "right" },
         ],
+        do: [
+          "Ambil vial dari tempat nomor 2 di baki dan buka tutup pinknya.",
+          "Letakkan tutup terbalik di meja supaya bagian dalamnya tetap bersih.",
+          "Keluarkan penampung dari kantongnya (nomor 1 di baki) dan putar ke vial sampai rapat.",
+        ],
+        note: { tone: "warn", text: "Jangan sentuh bagian dalam tutup, vial, dan corong." },
       },
       {
-        t: "Masukkan swab dan putar", img: "/cara-pakai/7.webp", render: "step_7",
+        t: "Buang air kecil ke penampung", img: "/cara-pakai/3.webp", render: "step_3",
         marks: [
-          { kind: "span", from: "tip", to: "mark", label: "±5 cm" },
-          { kind: "chip", at: "head", label: "putar 5×", tone: "pink", pos: "below" },
+          { kind: "chip", at: "funnel", label: "dari tetes pertama", tone: "pink", pos: "left" },
+          { kind: "chip", at: "spout", label: "sisa urine keluar", tone: "navy", pos: "left" },
+          { kind: "chip", at: "vial", label: "terisi ±3 mL", tone: "green", pos: "right" },
         ],
         do: [
-          "Duduk atau berdiri dengan satu kaki di atas kursi, posisi yang nyaman seperti memakai tampon.",
-          "Masukkan ujung swab ke dalam vagina sekitar 5 cm, kira-kira sampai jari Anda menyentuh kulit.",
-          "Putar swab 5 kali menyentuh dinding vagina, lalu tarik keluar perlahan.",
+          "Pegang vial tegak dengan corong di atas, di bawah aliran urine.",
+          "Mulai buang air kecil langsung ke corong sejak tetes pertama.",
+          "Vial terisi sendiri (±3 mL) lalu tertutup. Sisa urine mengalir keluar lewat corong samping ke kloset: selesaikan buang air kecil seperti biasa.",
         ],
-        note: { tone: "info", text: "Swab tidak perlu masuk sampai leher rahim. Rasanya mungkin sedikit tidak nyaman, tapi tidak sakit." },
+        note: { tone: "info", text: "Yang diperiksa justru urine yang paling awal keluar, jadi jangan buang tetes pertama ke kloset." },
       },
     ],
   },
@@ -149,21 +148,16 @@ export const GUIDE: { k: string; t: string; time: string; steps: GuideStep[] }[]
     k: "C", t: "Jalankan tes", time: "±45 menit",
     steps: [
       {
-        t: "Aduk swab di cairan vial", img: "/cara-pakai/4.webp", render: "step_4",
-        marks: [{ kind: "chip", at: "vial", label: "aduk 10×", tone: "pink" }],
-        do: [
-          "Buka tutup pink vial. Vial tetap di alat.",
-          "Masukkan ujung swab sampai menyentuh dasar vial.",
-          "Aduk memutar dinding vial 10 kali.",
+        t: "Lepas penampung dan tutup vial", img: "/cara-pakai/4.webp", render: "step_4",
+        marks: [
+          { kind: "chip", at: "cap", label: "putar sampai rapat", tone: "navy", pos: "right" },
+          { kind: "chip", at: "collector", label: "buang", tone: "pink", pos: "left" },
         ],
-      },
-      {
-        t: "Patahkan gagang dan tutup vial", img: "/cara-pakai/8.webp", render: "step_8",
-        marks: [{ kind: "chip", at: "cap", label: "putar sampai rapat", tone: "navy" }],
         do: [
-          "Patahkan gagang swab di garis patah, di bibir vial. Ujung swab tertinggal di dalam vial.",
+          "Pegang vial tegak dan putar penampung sampai lepas. Buang penampung ke tempat sampah.",
           "Pasang kembali tutup pink dan putar sampai rapat.",
         ],
+        note: { tone: "warn", text: "Jaga vial tetap tegak sampai tutupnya terpasang." },
       },
       {
         t: "Tekan vial sampai klik", img: "/cara-pakai/5.webp", render: "step_5",
@@ -172,13 +166,14 @@ export const GUIDE: { k: string; t: string; time: string; steps: GuideStep[] }[]
           { kind: "chip", at: "ready", label: "Ready berkedip", tone: "green", pos: "below" },
         ],
         do: [
+          "Masukkan vial ke lubang di alat sampai berdiri tegak.",
           "Tekan vial lurus ke bawah sampai berbunyi klik.",
           "Lampu Ready mulai berkedip: alat menyala dan tes berjalan.",
         ],
         note: { tone: "warn", text: "Jika lampu Ready tidak berkedip dalam 5 detik, tekan sekali lagi lebih mantap dengan telapak tangan." },
       },
       {
-        t: "Tunggu sekitar 45 menit", img: "/cara-pakai/9.webp", render: "step_9",
+        t: "Tunggu sekitar 45 menit", img: "/cara-pakai/6.webp", render: "step_6",
         marks: [
           { kind: "chip", at: "device", label: "±45 menit", tone: "navy", pos: "left" },
           { kind: "chip", at: "ready", label: "Ready berkedip", tone: "green", pos: "below" },
@@ -194,7 +189,7 @@ export const GUIDE: { k: string; t: string; time: string; steps: GuideStep[] }[]
     k: "D", t: "Baca hasil", time: "1 menit",
     steps: [
       {
-        t: "Lihat hasil di aplikasi", img: "/cara-pakai/6.webp",
+        t: "Lihat hasil di aplikasi", img: "/cara-pakai/7.webp",
         do: [
           "Lampu Done menyala saat tes selesai. Baca lampu hasil di alat (lihat tabel di bawah).",
           "Buka aplikasi: hasil yang sama sudah masuk, ditandatangani alat, dan tersimpan sebagai sertifikat.",
