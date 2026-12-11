@@ -40,13 +40,25 @@ ke akun demo; `ARN-B-000102` dan `ARN-N-000201` bisa didaftarkan lewat QR.
    memerankan alat + aplikasi: membuat data hasil, menandatanganinya dengan kunci alat (ECDSA P-256,
    seperti secure element ATECC608B), lalu mengirimnya ke `/api/results`.
 
+   Satu kit hanya untuk satu kali tes: kit yang sudah punya hasil menolak unggahan berikutnya (409).
+
    ```bash
-   npm run device -- ARN-B-000101 --hpv1618 --run 1     # positif HPV 16/18
-   npm run device -- ARN-B-000101 --run 2               # negatif
-   npm run device -- ARN-B-000101 --other --run 3       # positif tipe risiko tinggi lain
-   npm run device -- ARN-B-000101 --invalid --run 4     # kontrol sampel gagal
-   npm run device -- ARN-B-000101 --run 5 --tamper      # data diubah setelah ditandatangani: ditolak
+   npm run device -- ARN-B-000101 --run 1               # negatif (tambah --hpv1618, --other atau --invalid)
+   npm run device -- ARN-B-000101 --run 2               # kit sudah dipakai: ditolak
+   npm run device -- ARN-B-000102 --run 1 --tamper      # data diubah setelah ditandatangani: ditolak
    ```
+
+   **Akun uji dengan kit dan hasilnya sekaligus** (`scripts/add-account.ts`): membuat akun (atau
+   memakai akun yang sudah ada), satu kit baru per hasil, lalu mengirim hasil bertanda tangan ke
+   situs di `NEXT_PUBLIC_SITE_URL` dan mencetak kode sertifikatnya. Akun masuk ke database di
+   `DATABASE_URL`, jadi keduanya harus menunjuk ke tempat yang sama.
+
+   ```bash
+   npm run account -- nama@contoh.com password --name "Nama Lengkap"           # negatif, lain, 16/18
+   npm run account -- nama@contoh.com password --results 1618,kosong           # tambah 2 kit ke akun itu
+   ```
+
+   Pilihan hasil: `negatif`, `lain` (HPV risiko tinggi lain), `1618`, `invalid`, `kosong` (kit tanpa hasil).
 3. **Riwayat dan sertifikat** muncul di `/akun`; PDF hanya bisa diunduh pemilik kit.
 4. **Cek keaslian** di `/verifikasi` (tanpa akun): dengan kode sertifikat, atau dengan mengunggah
    PDF (dibandingkan lewat SHA-256, sehingga perubahan satu byte pun ketahuan). Halaman publik tidak

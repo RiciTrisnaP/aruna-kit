@@ -10,7 +10,8 @@
     "lint": "eslint",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
-    "device": "tsx --env-file=.env scripts/simulate-device.ts"
+    "device": "tsx --env-file=.env scripts/simulate-device.ts",
+    "account": "tsx --env-file=.env scripts/add-account.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.16.2",
